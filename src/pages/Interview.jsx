@@ -1,3 +1,4 @@
+import { additionalQuestions } from '../data/interviewQuestions';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Footer from '../components/Layout/Footer';
@@ -616,6 +617,7 @@ def fib(n):
 
 fib(100)   # instant after first call`,
   },
+  ...additionalQuestions,
 ];
 
 function CodeBlock({ code }) {
@@ -732,12 +734,12 @@ function QuestionCard({ q, index }) {
 
 export default function Interview() {
   useSEO({
-    title: 'Python Interview Questions — Basics to Advanced (2025)',
+    title: 'Python Interview Questions — Basics to Advanced',
     description: 'Top Python interview questions and answers for freshers and experienced developers. Covers OOP, data structures, generators, async, GIL, metaclasses, and more.',
     path: '/interview',
     keywords: [
       'Python interview questions', 'Python interview questions and answers',
-      'Python coding interview', 'Python interview prep 2025',
+      'Python coding interview', 'Python interview prep',
       'Python OOP interview', 'Python advanced interview questions',
     ],
   });

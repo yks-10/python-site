@@ -1,3 +1,4 @@
+import { checkpoints } from '../data/checkpoints';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -131,6 +132,14 @@ function ContentBlock({ block, index }) {
         </ul>
       );
     case 'code':
+      if (block.lang === 'output') {
+        return (
+          <figure className="mb-5 rounded-lg border border-[#2a3040] bg-[#0d1117] p-4">
+            <figcaption className="mb-2 font-mono text-xs text-[#9ca3af]">Expected output</figcaption>
+            <pre className="overflow-x-auto font-mono text-sm leading-6 text-[#86efac]">{block.code}</pre>
+          </figure>
+        );
+      }
       return <CodeBlock code={block.code} language={block.lang} />;
     default:
       return null;
@@ -525,6 +534,7 @@ export default function TopicDetail({ progress = {}, onMarkComplete, onMarkIncom
 
   const levelInfo = LEVELS[topic.levelId];
   const blocks = parseContent(topic.content);
+  const checkpoint = checkpoints[topic.id];
 
   return (
     <div className="flex min-h-screen pt-14" style={{ background: '#0f1117' }} ref={topRef}>
@@ -659,6 +669,17 @@ export default function TopicDetail({ progress = {}, onMarkComplete, onMarkIncom
               ))}
             </div>
 
+            {checkpoint && (
+              <section className="mb-10 rounded-xl border border-[#2a3040] bg-[#111827] p-5">
+                <h2 className="font-mono font-bold text-lg text-[#e8eaf0]">Check your understanding</h2>
+                <p className="my-3 leading-7 text-[#c5cad5]">{checkpoint.question}</p>
+                <details>
+                  <summary className="cursor-pointer font-mono text-sm text-[#a5d6ff]">Show explanation</summary>
+                  <p className="mt-3 leading-7 text-[#c5cad5]">{checkpoint.answer}</p>
+                </details>
+              </section>
+            )}
+
             {/* Code Playground */}
             <div className="mb-10">
               <div className="flex items-center gap-2 mb-4">
@@ -671,8 +692,14 @@ export default function TopicDetail({ progress = {}, onMarkComplete, onMarkIncom
                 </span>
               </div>
               <CodePlayground
-                defaultCode={`# Playground for: ${topic.title}\n# Write your code below and press Run!\n\nprint("Hello from PyPath!")`}
+                defaultCode={topic.playgroundCode ?? `# Playground for: ${topic.title}\n# Write your code below and press Run!\n\nprint("Hello from PyPath!")`}
               />
+              {topic.solution && (
+                <details className="mt-5">
+                  <summary className="cursor-pointer font-mono text-sm text-[#a5d6ff]">View worked solution</summary>
+                  <CodeBlock code={topic.solution} />
+                </details>
+              )}
             </div>
 
             {/* Mark Complete / Incomplete */}

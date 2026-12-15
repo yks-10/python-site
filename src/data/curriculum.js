@@ -1,3 +1,6 @@
+import { workedExamples } from './workedExamples.js';
+import { labSection } from './labs.js';
+import { projectSection } from './projects.js';
 import { ALL_LESSONS } from './allLessons.js';
 
 export const LEVELS = {
@@ -772,6 +775,8 @@ const rawCurriculum = [
           },
         ],
       },
+      labSection('beginner'),
+      projectSection('beginner'),
     ],
   },
 
@@ -978,6 +983,8 @@ const rawCurriculum = [
           },
         ],
       },
+      labSection('intermediate'),
+      projectSection('intermediate'),
     ],
   },
 
@@ -1160,6 +1167,8 @@ const rawCurriculum = [
           },
         ],
       },
+      labSection('advanced'),
+      projectSection('advanced'),
     ],
   },
 
@@ -1354,6 +1363,8 @@ const rawCurriculum = [
           },
         ],
       },
+      labSection('expert'),
+      projectSection('expert'),
     ],
   },
 
@@ -1482,20 +1493,41 @@ const rawCurriculum = [
           },
         ],
       },
+      labSection('mastery'),
+      projectSection('mastery'),
     ],
   },
 ];
 
-// Merge ALL_LESSONS content into each topic by matching topic.id
-// This replaces placeholder content with real lesson content where available
+function enrichTopic(topic) {
+  const lesson = { ...topic, ...ALL_LESSONS[topic.id] };
+  const example = workedExamples[topic.id];
+  if (!example) return lesson;
+
+  const walkthrough = [
+    '## ' + example.title,
+    example.intro,
+    '```python\n' + example.code + '\n```',
+    '```output\n' + example.output + '\n```',
+    example.explanation,
+    '### Try a variation',
+    example.exercise,
+  ].join('\n\n');
+
+  return {
+    ...lesson,
+    content: lesson.content.trimEnd() + '\n\n' + walkthrough,
+    readTime: lesson.readTime + 2,
+    // Labs and projects already have an exercise or a complete program to edit.
+    playgroundCode: lesson.playgroundCode ?? example.code,
+  };
+}
+
 const enrichedCurriculum = rawCurriculum.map(level => ({
   ...level,
   sections: level.sections.map(section => ({
     ...section,
-    topics: section.topics.map(topic => {
-      const lessonData = ALL_LESSONS[topic.id];
-      return lessonData ? { ...topic, ...lessonData } : topic;
-    }),
+    topics: section.topics.map(enrichTopic),
   })),
 }));
 

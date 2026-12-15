@@ -48,7 +48,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Interview Preparation',
-    desc: '26+ curated Python interview questions with detailed answers and code examples, from basics to hard-level topics.',
+    desc: '62 curated Python interview questions with detailed answers and code examples, from basics to hard-level topics.',
     color: '#facc15',
   },
   {

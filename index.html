@@ -6,7 +6,7 @@
 
     <!-- ── Primary Meta ──────────────────────────────────────────────── -->
     <title>PyPath — Master Python. One Concept at a Time.</title>
-    <meta name="description" content="PyPath is a free, structured Python curriculum with 200+ topics across 5 skill levels — from beginner syntax to CPython internals. Learn Python the right way." />
+    <meta name="description" content="PyPath is a free, structured Python curriculum with lessons, coding labs and projects across 5 skill levels — from beginner syntax to CPython internals. Learn Python the right way." />
     <meta name="keywords" content="Python tutorial, learn Python, Python programming, Python course, Python for beginners, Python advanced, Python interview questions, Python curriculum, free Python learning, Python online" />
     <meta name="author" content="PyPath" />
     <meta name="robots" content="index, follow" />
@@ -17,27 +17,20 @@
 
     <!-- ── Favicon & Icons ───────────────────────────────────────────── -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
 
     <!-- ── Open Graph (Facebook, LinkedIn, WhatsApp) ─────────────────── -->
     <meta property="og:type"        content="website" />
     <meta property="og:url"         content="https://www.py-path.com/" />
     <meta property="og:title"       content="PyPath — Master Python. One Concept at a Time." />
-    <meta property="og:description" content="Free, structured Python curriculum — 200+ topics across 5 skill levels. Beginner to CPython internals. Interactive code editor. Runs in your browser." />
-    <meta property="og:image"       content="https://www.py-path.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt"   content="PyPath — Python Learning Platform" />
+    <meta property="og:description" content="Free, structured Python curriculum — lessons, coding labs and projects across 5 skill levels. Beginner to CPython internals. Interactive code editor. Runs in your browser." />
     <meta property="og:site_name"   content="PyPath" />
     <meta property="og:locale"      content="en_US" />
 
     <!-- ── Twitter Card ──────────────────────────────────────────────── -->
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:site"        content="@pypath_dev" />
     <meta name="twitter:title"       content="PyPath — Master Python. One Concept at a Time." />
-    <meta name="twitter:description" content="Free structured Python curriculum — 200+ topics, interactive editor, 5 skill levels from beginner to mastery." />
-    <meta name="twitter:image"       content="https://www.py-path.com/og-image.png" />
+    <meta name="twitter:description" content="Free structured Python curriculum — lessons, coding labs and projects, interactive editor, 5 skill levels from beginner to mastery." />
 
     <!-- ── JSON-LD Structured Data ───────────────────────────────────── -->
     <script type="application/ld+json">
@@ -49,21 +42,13 @@
           "@id": "https://www.py-path.com/#website",
           "url": "https://www.py-path.com/",
           "name": "PyPath",
-          "description": "Free, structured Python learning curriculum with 200+ topics across 5 skill levels.",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://www.py-path.com/curriculum?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
+          "description": "Free, structured Python learning curriculum with lessons, coding labs and projects across 5 skill levels."
         },
         {
           "@type": "Course",
           "@id": "https://www.py-path.com/#course",
           "name": "Python Mastery Curriculum",
-          "description": "A comprehensive, free Python programming curriculum covering 200+ topics from beginner syntax to advanced CPython internals, concurrency, and real-world systems.",
+          "description": "A comprehensive, free Python programming curriculum covering Python from beginner syntax to advanced CPython internals, concurrency, and real-world systems.",
           "provider": {
             "@type": "Organization",
             "name": "PyPath",
@@ -105,31 +90,8 @@
     }
     </script>
 
-    <!-- ── Google Consent Mode v2 (MUST be before AdSense) ─────────────
-         Sets all consent signals to "denied" by default for EEA/UK/CH users.
-         Google's CMP (Funding Choices) updates these to "granted" once the
-         user clicks Consent in the banner it automatically shows.          -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-
-      // Default: deny all until user consents (required for GDPR / Consent Mode v2)
-      gtag('consent', 'default', {
-        'ad_storage':          'denied',
-        'ad_user_data':        'denied',
-        'ad_personalization':  'denied',
-        'analytics_storage':   'denied',
-        'wait_for_update':     500        // ms to wait for CMP to update signals
-      });
-
-      // Redact ad-click data while consent is pending
-      gtag('set', 'ads_data_redaction', true);
-      gtag('set', 'url_passthrough', true);
-    </script>
-
-    <!-- ── Google AdSense (auto-ads + CMP consent banner) ────────────── -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2558134733813621"
-         crossorigin="anonymous"></script>
+    <!-- Verify ownership without requesting ads on the shared application shell. -->
+    <meta name="google-adsense-account" content="ca-pub-2558134733813621" />
 
     <!-- ── Fonts ──────────────────────────────────────────────────────── -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

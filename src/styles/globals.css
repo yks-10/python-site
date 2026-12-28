@@ -269,3 +269,13 @@ code[class*="language-"] {
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 0.875rem !important;
 }
+
+/* Reading view served with the HTML until the interactive app mounts. */
+.reading-page { max-width: 52rem; margin: auto; padding: 2rem 1.25rem; line-height: 1.75; overflow-wrap: anywhere; color: #c5cad5; }
+.reading-page a { color: #93c5fd; text-decoration: underline; }
+.reading-page :is(h1, h2, h3) { color: #e8eaf0; font-weight: bold; margin: 1.5rem 0 .75rem; }
+.reading-page h1 { font-size: 2rem; }
+.reading-page h2 { font-size: 1.4rem; }
+.reading-page :is(p, figure, pre) { margin-bottom: 1rem; }
+.reading-page pre { background: #0d1117; overflow: auto; padding: 1rem; }
+.reading-page ul { list-style: disc; padding-left: 1.25rem; }

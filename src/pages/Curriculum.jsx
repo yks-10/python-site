@@ -17,10 +17,10 @@ const LEVEL_TABS = [
 
 export default function CurriculumPage({ progress = {} }) {
   useSEO({
-    title: 'Python Curriculum — 200+ Topics Across 5 Skill Levels',
-    description: 'Explore the complete PyPath Python curriculum — beginner, intermediate, advanced, expert, and mastery tracks. 200+ structured topics with lessons, code examples, and challenges.',
+    title: `Python Curriculum — ${allTopics.length} Topics Across 5 Skill Levels`,
+    description: `Explore the complete PyPath Python curriculum — beginner, intermediate, advanced, expert, and mastery tracks. ${allTopics.length} structured topics with lessons, code examples, and challenges.`,
     path: '/curriculum',
-    keywords: ['Python syllabus', 'Python topics list', 'Python beginner to advanced', 'Python curriculum 2025'],
+    keywords: ['Python syllabus', 'Python topics list', 'Python beginner to advanced', 'Python curriculum'],
   });
 
   const [searchQuery, setSearchQuery] = useState('');

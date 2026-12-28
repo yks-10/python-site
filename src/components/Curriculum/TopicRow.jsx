@@ -1,17 +1,16 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LEVELS } from '../../data/curriculum';
+
+const TopicLink = motion.create(Link);
 
 export default function TopicRow({ topic, isComplete, index = 0 }) {
-  const navigate = useNavigate();
-  const levelInfo = LEVELS[topic.levelId];
 
   return (
-    <motion.div
+    <TopicLink
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.2, delay: index * 0.03 }}
-      onClick={() => navigate(`/topic/${topic.id}`)}
+      to={`/topic/${topic.id}`}
       className="group flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all duration-150"
       style={{
         background: isComplete ? 'rgba(34,197,94,0.04)' : 'transparent',
@@ -79,6 +78,6 @@ export default function TopicRow({ topic, isComplete, index = 0 }) {
       >
         <path d="M9 18l6-6-6-6" />
       </svg>
-    </motion.div>
+    </TopicLink>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
 import { curriculum, allTopics, LEVELS } from '../data/curriculum';
 import Footer from '../components/Layout/Footer';
@@ -166,7 +166,7 @@ function colorize(line) {
 export default function Landing({ totalCompleted = 0 }) {
   useSEO({
     title: 'Master Python. One Concept at a Time.',
-    description: 'PyPath is a free, structured Python curriculum with 200+ topics across 5 skill levels — from beginner syntax to CPython internals. Start learning Python today.',
+    description: `PyPath is a free, structured Python curriculum with ${allTopics.length} topics across 5 skill levels — from beginner syntax to CPython internals. Start learning Python today.`,
     path: '/',
     keywords: ['master Python', 'Python roadmap', 'Python learning path', 'Python online course free'],
   });
@@ -208,7 +208,7 @@ export default function Landing({ totalCompleted = 0 }) {
               }}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse" />
-              Free Python Curriculum — {totalTopics}+ Topics
+              Free Python Curriculum — {totalTopics} Topics
             </motion.div>
 
             <motion.h1
@@ -325,10 +325,10 @@ export default function Landing({ totalCompleted = 0 }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             {[
-              { target: totalTopics, suffix: '+', label: 'Topics', sublabel: 'in depth', color: '#3b82f6' },
+              { target: totalTopics, suffix: '', label: 'Topics', sublabel: 'in depth', color: '#3b82f6' },
               { target: 5, suffix: '', label: 'Skill Levels', sublabel: 'Beginner → Mastery', color: '#facc15' },
               { target: 100, suffix: '%', label: 'Free', sublabel: 'always & forever', color: '#22c55e' },
-              { target: 3, suffix: '', label: 'Full Lessons', sublabel: 'with code & challenges', color: '#a855f7' },
+              { target: allTopics.filter(topic => topic.solution).length, suffix: '', label: 'Coding labs', sublabel: 'with worked solutions', color: '#a855f7' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -350,6 +350,17 @@ export default function Landing({ totalCompleted = 0 }) {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="max-w-4xl mx-auto px-6 pt-16">
+        <h2 className="font-mono text-2xl font-bold mb-4">A Python puzzle for your first minute</h2>
+        <p className="font-serif text-[#c5cad5] mb-4">A sensor reads zero degrees. Why does this dashboard show 20 instead?</p>
+        <pre className="rounded-xl bg-[#161b27] p-5 text-[#a5d6ff] overflow-auto">{'reading = 0\nprint(reading or 20)'}</pre>
+        <details className="my-5">
+          <summary className="cursor-pointer text-[#60a5fa]">Reveal the answer</summary>
+          <p className="mt-3 leading-7">Zero is a valid measurement, but Python treats it as false in a condition. The expression returns 20 when the first value is false. To replace only missing readings, use <code>20 if reading is None else reading</code>. Try zero, None and a negative number in the lesson playground.</p>
+        </details>
+        <Link className="text-[#60a5fa] underline" to="/topic/beginner-variables-data-types-booleans">Experiment with Boolean expressions →</Link>
       </section>
 
       {/* Learning Tracks */}
@@ -462,7 +473,7 @@ export default function Landing({ totalCompleted = 0 }) {
               {
                 icon: '🔍',
                 title: 'Instant Search',
-                desc: 'Fuzzy search across all 200+ topics and subtopics. Hit ⌘K anywhere. Navigate results with arrow keys and Enter.',
+                desc: `Search across all ${allTopics.length} topics and subtopics. Hit ⌘K anywhere. Navigate results with arrow keys and Enter.`,
               },
               {
                 icon: '🗺️',

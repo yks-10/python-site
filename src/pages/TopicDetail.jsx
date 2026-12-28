@@ -14,72 +14,7 @@ import CodeBlock from '../components/UI/CodeBlock';
 import { usePyodide } from '../hooks/usePyodide';
 import { useSEO } from '../hooks/useSEO';
 
-// Parse markdown-ish content into structured blocks
-function parseContent(content) {
-  if (!content) return [];
-  const blocks = [];
-  const lines = content.split('\n');
-  let i = 0;
-
-  while (i < lines.length) {
-    const line = lines[i];
-
-    // Code blocks
-    if (line.trim().startsWith('```')) {
-      const lang = line.trim().slice(3).trim() || 'python';
-      const codeLines = [];
-      i++;
-      while (i < lines.length && !lines[i].trim().startsWith('```')) {
-        codeLines.push(lines[i]);
-        i++;
-      }
-      blocks.push({ type: 'code', lang, code: codeLines.join('\n') });
-      i++;
-      continue;
-    }
-
-    // H2
-    if (line.startsWith('## ')) {
-      blocks.push({ type: 'h2', text: line.slice(3) });
-      i++;
-      continue;
-    }
-
-    // H3
-    if (line.startsWith('### ')) {
-      blocks.push({ type: 'h3', text: line.slice(4) });
-      i++;
-      continue;
-    }
-
-    // Bullet lists
-    if (line.trimStart().startsWith('- ')) {
-      const items = [];
-      while (i < lines.length && lines[i].trimStart().startsWith('- ')) {
-        items.push(lines[i].trimStart().slice(2));
-        i++;
-      }
-      blocks.push({ type: 'list', items });
-      continue;
-    }
-
-    // Paragraph
-    if (line.trim()) {
-      const paraLines = [];
-      while (i < lines.length && lines[i].trim() && !lines[i].startsWith('#') && !lines[i].trim().startsWith('```') && !lines[i].trimStart().startsWith('- ')) {
-        paraLines.push(lines[i]);
-        i++;
-      }
-      if (paraLines.length) {
-        blocks.push({ type: 'paragraph', text: paraLines.join(' ') });
-      }
-      continue;
-    }
-
-    i++;
-  }
-  return blocks;
-}
+import { parseContent } from '../data/parseContent';
 
 function renderInline(text) {
   // Bold
@@ -445,10 +380,11 @@ function CodePlayground({ defaultCode = '# Try it here!\nprint("Hello, PyPath!")
 function TopicSEO({ topic }) {
   const levelLabel = topic?.levelLabel ?? 'Python';
   const sectionTitle = topic?.sectionTitle ?? 'Programming';
-  const topicTitle = topic?.title ?? 'Python Topic';
+  const topicTitle = topic?.title ?? 'Topic not found';
 
   useSEO({
-    title: `${topicTitle} — Python ${levelLabel} Guide`,
+    noindex: !topic,
+    title: topic ? `${topicTitle} — Python ${levelLabel} Guide` : topicTitle,
     description: `Learn ${topicTitle} in Python. ${
       topic?.whatYoullLearn?.[0] ? `${topic.whatYoullLearn[0]}.` : ''
     } Part of the PyPath ${levelLabel} curriculum — structured lessons with code examples.`,
@@ -517,6 +453,7 @@ export default function TopicDetail({ progress = {}, onMarkComplete, onMarkIncom
     return (
       <div className="min-h-screen pt-14 flex items-center justify-center" style={{ background: '#0f1117' }}>
         <div className="text-center">
+          <TopicSEO topic={null} />
           <div className="text-5xl mb-4">🔍</div>
           <h2 className="font-mono font-bold text-xl text-[#e8eaf0] mb-2">Topic not found</h2>
           <p className="font-mono text-sm text-[#9ca3af] mb-6">The topic "{id}" doesn't exist in the curriculum.</p>

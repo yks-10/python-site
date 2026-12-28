@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const SITE_NAME = 'PyPath';
 const SITE_URL = 'https://www.py-path.com';
-const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
+const DEFAULT_IMAGE = `${SITE_URL}/favicon.svg`;
 
 /**
  * Updates <title>, meta description, canonical, Open Graph, and Twitter Card
@@ -23,6 +23,7 @@ export function useSEO({
   image = DEFAULT_IMAGE,
   type = 'website',
   keywords = [],
+  noindex = false,
 } = {}) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Master Python`;
@@ -63,7 +64,7 @@ export function useSEO({
     // ── Standard meta ──────────────────────────────────────────────────────
     setMeta('meta[name="description"]', description);
     setMeta('meta[name="keywords"]',    allKeywords);
-    setMeta('meta[name="robots"]',      'index, follow');
+    setMeta('meta[name="robots"]',      noindex ? 'noindex, follow' : 'index, follow');
     setLink('canonical', canonicalURL);
 
     // ── Open Graph ─────────────────────────────────────────────────────────
@@ -72,8 +73,6 @@ export function useSEO({
     setMeta('meta[property="og:url"]',         canonicalURL);
     setMeta('meta[property="og:type"]',        type);
     setMeta('meta[property="og:image"]',       image);
-    setMeta('meta[property="og:image:width"]', '1200');
-    setMeta('meta[property="og:image:height"]','630');
     setMeta('meta[property="og:site_name"]',   SITE_NAME);
     setMeta('meta[property="og:locale"]',      'en_US');
 
@@ -82,7 +81,6 @@ export function useSEO({
     setMeta('meta[name="twitter:title"]',       fullTitle);
     setMeta('meta[name="twitter:description"]', description);
     setMeta('meta[name="twitter:image"]',       image);
-    setMeta('meta[name="twitter:site"]',        '@pypath_dev');
 
-  }, [title, description, path, image, type, keywords]);
+  }, [title, description, path, image, type, keywords, noindex]);
 }

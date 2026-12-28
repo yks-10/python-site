@@ -9,7 +9,6 @@ const TOPICS = [
   'Suggest a new topic',
   'Report a bug or technical issue',
   'Privacy / data request',
-  'Advertising inquiry',
   'Other',
 ];
 
@@ -82,9 +81,9 @@ export default function Contact() {
             style={{ background: 'rgba(34,197,94,0.05)' }}
           >
             <div className="text-4xl mb-4">✅</div>
-            <h2 className="font-mono font-bold text-lg text-[#e8eaf0] mb-2">Email client opened</h2>
+            <h2 className="font-mono font-bold text-lg text-[#e8eaf0] mb-2">Send from your email app</h2>
             <p className="font-serif text-sm text-[#9ca3af] mb-6">
-              Your email client should have opened with the message pre-filled. Just hit Send — we typically respond within 2 business days.
+              Send the draft in your email app. If it did not open, email contact@py-path.com directly.
             </p>
             <button
               onClick={() => setStatus('idle')}
@@ -204,8 +203,8 @@ export default function Contact() {
             },
             {
               icon: '📢',
-              title: 'Advertising',
-              desc: 'Ads on PyPath are served by Google AdSense. We do not handle direct ad placements.',
+              title: 'Lesson corrections',
+              desc: 'Include the topic link, expected output and actual result so we can reproduce the issue.',
               link: { label: 'About PyPath', to: '/about' },
             },
           ].map(card => (

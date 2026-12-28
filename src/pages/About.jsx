@@ -1,10 +1,12 @@
+import { totalTopics } from '../data/curriculum';
+import { QUESTIONS } from '../data/questions';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import Footer from '../components/Layout/Footer';
 import { useSEO } from '../hooks/useSEO';
 
 const STATS = [
-  { value: '200+', label: 'Topics', color: '#3b82f6' },
+  { value: totalTopics, label: 'Topics', color: '#3b82f6' },
   { value: '5', label: 'Skill Levels', color: '#facc15' },
   { value: '100%', label: 'Free', color: '#22c55e' },
   { value: '0', label: 'Sign-ups Needed', color: '#a855f7' },
@@ -48,7 +50,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Interview Preparation',
-    desc: '62 curated Python interview questions with detailed answers and code examples, from basics to hard-level topics.',
+    desc: `${QUESTIONS.length} curated Python interview questions with detailed answers and code examples, from basics to hard-level topics.`,
     color: '#facc15',
   },
   {
@@ -79,7 +81,7 @@ export default function About() {
 
   useSEO({
     title: 'About PyPath — Free Python Learning Platform',
-    description: 'PyPath is a free, independent Python learning platform with 200+ structured topics across 5 skill levels. No sign-up needed. Learn Python your way.',
+    description: 'PyPath is a free, independent Python learning platform with lessons, labs and projects across 5 skill levels. No sign-up needed. Learn Python your way.',
     path: '/about',
     keywords: ['about PyPath', 'PyPath platform', 'free Python learning website', 'Python education'],
   });
@@ -189,27 +191,10 @@ export default function About() {
         >
           <h2 className="font-mono font-bold text-base text-[#e8eaf0] mb-3">Content & Accuracy</h2>
           <p className="font-serif text-sm text-[#9ca3af] leading-relaxed mb-3">
-            All content on PyPath is written to be accurate and up-to-date with current Python best practices. That said, programming languages evolve — if you spot an error, outdated information, or have a suggestion, we welcome feedback via our <Link to="/contact" className="text-[#3b82f6] hover:underline">Contact page</Link>.
+            To report an issue, include the lesson URL, the code you ran, your Python version and the output you expected. Send corrections through our <Link to="/contact" className="text-[#3b82f6] hover:underline">Contact page</Link>.
           </p>
           <p className="font-serif text-sm text-[#9ca3af] leading-relaxed">
-            Code examples are tested and intended to run on Python 3.10+. Some advanced features (e.g., the no-GIL build) may require Python 3.13+.
-          </p>
-        </motion.section>
-
-        {/* Advertising Notice */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55 }}
-          className="mb-14 rounded-2xl border border-[#2a3040] p-6"
-          style={{ background: '#161b27' }}
-        >
-          <h2 className="font-mono font-bold text-base text-[#e8eaf0] mb-3">Advertising</h2>
-          <p className="font-serif text-sm text-[#9ca3af] leading-relaxed mb-3">
-            PyPath is free to use and supported by advertising provided by <strong className="text-[#e8eaf0]">Google AdSense</strong>. Ads help keep this platform alive and free for everyone.
-          </p>
-          <p className="font-serif text-sm text-[#9ca3af] leading-relaxed">
-            We have no control over the specific ads displayed — Google selects them based on your browsing history and interests. You can manage your ad preferences or opt out of personalized ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-[#3b82f6] hover:underline">adssettings.google.com</a>. See our <Link to="/privacy-policy" className="text-[#3b82f6] hover:underline">Privacy Policy</Link> for full details.
+            Each topic includes a worked example with expected output. The browser playground uses Pyodide. Examples involving native extensions, system processes or external services may require a local Python environment.
           </p>
         </motion.section>
 

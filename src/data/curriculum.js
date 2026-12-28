@@ -552,9 +552,8 @@ print(fib(50))  # Should be fast even for large n!
   },
 };
 
-const placeholder = (title, points, subtopics) => ({
+const placeholder = (title, points) => ({
   title,
-  subtopics: subtopics || [],
   readTime: 8,
   whatYoullLearn: points || [
     `Understand core concepts of ${title}`,

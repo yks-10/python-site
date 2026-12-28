@@ -45,7 +45,7 @@ const compilerTheme = EditorView.theme({
 export default function Compiler() {
   useSEO({
     title: 'Online Python Compiler — Run Python in Your Browser',
-    description: 'Free online Python compiler powered by Pyodide. Write and run Python code directly in your browser — no install needed. Supports the full Python standard library.',
+    description: 'Free online Python compiler powered by Pyodide. Write and run Python code directly in your browser — no install needed. Try examples and explore browser-compatible Python modules.',
     path: '/compiler',
     keywords: [
       'online Python compiler', 'run Python in browser', 'Python online editor',

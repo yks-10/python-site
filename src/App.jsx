@@ -12,6 +12,14 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 
+import { useSEO } from './hooks/useSEO';
+
+function PageStatus({ title }) {
+  const { pathname } = useLocation();
+  useSEO({ title, path: pathname, description: title, noindex: true });
+  return null;
+}
+
 export default function App() {
   const location = useLocation();
   const {
@@ -61,14 +69,17 @@ export default function App() {
           <Route
             path="/dashboard"
             element={
-              <Dashboard
-                progress={progress}
-                completedTopics={completedTopics}
-                streak={streak}
-                longestStreak={longestStreak}
-                lastActivityDate={lastActivityDate}
-                onReset={resetProgress}
-              />
+              <>
+                <PageStatus title="Your learning dashboard" />
+                <Dashboard
+                  progress={progress}
+                  completedTopics={completedTopics}
+                  streak={streak}
+                  longestStreak={longestStreak}
+                  lastActivityDate={lastActivityDate}
+                  onReset={resetProgress}
+                />
+              </>
             }
           />
           <Route path="/about"          element={<About />} />
@@ -79,6 +90,7 @@ export default function App() {
             path="*"
             element={
               <div className="min-h-screen pt-14 flex items-center justify-center">
+                <PageStatus title="Page not found" />
                 <div className="text-center">
                   <div className="font-mono font-bold text-6xl text-[#3b82f6] mb-4">404</div>
                   <h2 className="font-mono text-xl text-[#e8eaf0] mb-4">Page not found</h2>
